@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="460" d:DesignHeight="620"
+        x:Class="Gestion_GSB_LES_SESAMES.Views.ConnexionWindow"
+        x:DataType="vm:ConnexionViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="460" Height="720"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource FondPrincipal}"
+        Title="Gestion GSB LES SÉSAMES">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+    </Window.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="44,36,44,36">
+
+            <Image Source="{Binding Logo}" Height="86"
+                   HorizontalAlignment="Center"
+                   IsVisible="{Binding ALogo}"/>
+
+            <TextBlock Text="GSB Les Sésames" FontSize="22" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,16,0,0"
+                       Foreground="{StaticResource BleuSesames}"/>
+            <TextBlock Text="Gestion scolaire" FontSize="13"
+                       HorizontalAlignment="Center" Margin="0,2,0,0"
+                       Foreground="{StaticResource TexteDoux}"/>
+
+            <StackPanel Margin="0,28,0,0">
+                <TextBlock Classes="libelle" Text="IDENTIFIANT"/>
+                <TextBox Text="{Binding Identifiant}" FontSize="14"
+                         Watermark="Votre identifiant"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,16,0,0">
+                <TextBlock Classes="libelle" Text="MOT DE PASSE"/>
+                <TextBox Text="{Binding MotDePasse}" FontSize="14"
+                         PasswordChar="●"
+                         Watermark="Votre mot de passe">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding ValiderCommand}"/>
+                    </TextBox.KeyBindings>
+                </TextBox>
+            </StackPanel>
+
+            <!-- Champs affichés uniquement à la création du tout premier compte -->
+            <StackPanel IsVisible="{Binding PremierDemarrage}">
+                <StackPanel Margin="0,16,0,0">
+                    <TextBlock Classes="libelle" Text="CONFIRMER LE MOT DE PASSE"/>
+                    <TextBox Text="{Binding ConfirmationMotDePasse}" FontSize="14"
+                             PasswordChar="●"
+                             Watermark="Saisissez à nouveau le mot de passe"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,12,*" Margin="0,16,0,0">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Classes="libelle" Text="NOM"/>
+                        <TextBox Text="{Binding Nom}" FontSize="14" Watermark="Nom"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="libelle" Text="PRÉNOM"/>
+                        <TextBox Text="{Binding Prenom}" FontSize="14" Watermark="Prénom"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Margin="2,18,0,0"
+                       FontSize="13" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <Button Margin="0,22,0,0" FontSize="14"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding ValiderCommand}"
+                    IsEnabled="{Binding PeutValider}"
+                    Content="{Binding LibelleBouton}"/>
+
+            <TextBlock Text="Connexion en cours..." Margin="0,10,0,0"
+                       FontSize="12.5" HorizontalAlignment="Center"
+                       Foreground="{StaticResource TexteDoux}"
+                       IsVisible="{Binding EstEnCours}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

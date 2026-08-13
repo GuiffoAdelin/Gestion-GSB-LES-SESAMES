@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.UtilisateursView"
+             x:DataType="vm:UtilisateursViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style Selector="Button.petit">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+        <Style Selector="Button.petit /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.petit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" Text="UTILISATEURS ET ACCÈS" FontSize="12" FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           LetterSpacing="0.8" Foreground="{StaticResource TexteDoux}"/>
+                <Button Grid.Column="1" Content="Nouveau compte" FontSize="13" Padding="16,9"
+                        IsVisible="{Binding !FormulaireOuvert}"
+                        Command="{Binding OuvrirFormulaireCommand}"/>
+            </Grid>
+
+            <Border Margin="0,14,0,0" Padding="18" CornerRadius="10"
+                    Background="{StaticResource FondSecondaire}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding AUneConfirmation}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding DemandeConfirmation}" FontSize="13.5" TextWrapping="Wrap"
+                               Foreground="{StaticResource TexteFort}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Confirmer" FontSize="13" Padding="18,10"
+                                Command="{Binding ConfirmerCommand}"/>
+                        <Button Content="Annuler" FontSize="13" Padding="18,10"
+                                Background="Transparent" Foreground="{StaticResource TexteDoux}"
+                                Command="{Binding AnnulerConfirmationCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,14,0,0" Padding="18" CornerRadius="10"
+                    Background="{StaticResource FondPrincipal}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding FormulaireOuvert}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,14,*">
+                        <StackPanel Grid.Column="0"><TextBlock Classes="libelle" Text="NOM"/>
+                            <TextBox Text="{Binding Nom}" FontSize="14"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Classes="libelle" Text="PRÉNOM"/>
+                            <TextBox Text="{Binding Prenom}" FontSize="14"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,14,*">
+                        <StackPanel Grid.Column="0"><TextBlock Classes="libelle" Text="IDENTIFIANT"/>
+                            <TextBox Text="{Binding Identifiant}" FontSize="14"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Classes="libelle" Text="RÔLE"/>
+                            <ComboBox ItemsSource="{Binding RolesDisponibles}" SelectedItem="{Binding Role}"
+                                      FontSize="14" HorizontalAlignment="Stretch" Padding="12,10"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,14,*">
+                        <StackPanel Grid.Column="0"><TextBlock Classes="libelle" Text="MOT DE PASSE"/>
+                            <TextBox Text="{Binding MotDePasse}" PasswordChar="●" FontSize="14"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Classes="libelle" Text="CONFIRMATION"/>
+                            <TextBox Text="{Binding Confirmation}" PasswordChar="●" FontSize="14"/></StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Créer le compte" FontSize="13" Padding="18,10"
+                                Command="{Binding CreerCommand}" IsEnabled="{Binding !EstEnCours}"/>
+                        <Button Content="Annuler" FontSize="13" Padding="18,10"
+                                Background="Transparent" Foreground="{StaticResource TexteDoux}"
+                                Command="{Binding FermerFormulaireCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Message}" Margin="2,14,0,0" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <ItemsControl ItemsSource="{Binding Utilisateurs}" Margin="0,16,0,20">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LigneUtilisateur">
+                        <Border Padding="18,14" CornerRadius="10" Margin="0,0,0,10"
+                                Background="{StaticResource FondPrincipal}"
+                                BorderBrush="{StaticResource Bordure}" BorderThickness="1">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="3">
+                                    <TextBlock FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TexteFort}">
+                                        <Run Text="{Binding NomComplet}"/>
+                                        <Run Text="  ·  " Foreground="{StaticResource TexteDoux}"/>
+                                        <Run Text="{Binding Identifiant}" Foreground="{StaticResource TexteDoux}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="{StaticResource TexteDoux}">
+                                        <Run Text="{Binding Role}"/>
+                                        <Run Text="  ·  "/>
+                                        <Run Text="{Binding Etat}"/>
+                                        <Run Text="  ·  créé le "/>
+                                        <Run Text="{Binding Creation}"/>
+                                        <Run Text="  ·  "/>
+                                        <Run Text="{Binding Connexion}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                                            VerticalAlignment="Center">
+                                    <Button Classes="petit" Content="{Binding LibelleBascule}"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:UtilisateursViewModel)DataContext).DemanderBasculeCommand}"/>
+                                    <Button Classes="petit" Content="Changer le rôle"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:UtilisateursViewModel)DataContext).DemanderChangementRoleCommand}"/>
+                                    <Button Classes="petit" Content="Réinitialiser"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:UtilisateursViewModel)DataContext).DemanderReinitialisationCommand}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

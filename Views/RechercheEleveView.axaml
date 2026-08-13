@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             xmlns:services="using:Gestion_GSB_LES_SESAMES.Services"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.RechercheEleveView"
+             x:DataType="vm:RechercheEleveViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.carte">
+            <Setter Property="Background" Value="{StaticResource FondPrincipal}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Padding" Value="10,22"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.carte /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.carte:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+        </Style>
+        <Style Selector="Button.carte:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="48,36,48,0" Background="{StaticResource FondPrincipal}">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" Spacing="6">
+                <TextBlock Text="Rechercher un élève" FontSize="28" FontWeight="SemiBold"
+                           Foreground="{StaticResource TexteFort}"/>
+                <TextBlock Text="Saisissez un nom ou un prénom, puis appuyez sur Entrée."
+                           FontSize="14" Foreground="{StaticResource TexteDoux}"/>
+            </StackPanel>
+
+            <Button Grid.Column="1" Content="+  Ajouter un élève"
+                    FontSize="14"
+                    VerticalAlignment="Top"
+                    Command="{Binding AjouterEleveCommand}"/>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,30,0,0">
+            <Border Grid.Column="0"
+                    Background="{StaticResource FondSecondaire}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    CornerRadius="10">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Path Grid.Column="0" Margin="18,0,10,0" VerticalAlignment="Center"
+                          Stroke="{StaticResource TexteDoux}" StrokeThickness="1.6"
+                          Data="M 7,0 A 7,7 0 1 1 6.99,0 Z M 12.2,12.2 L 17,17"/>
+
+                    <TextBox Grid.Column="1"
+                             Watermark="Nom ou prénom de l'élève"
+                             FontSize="16"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Padding="0,15"
+                             Text="{Binding TermeRecherche}">
+                        <TextBox.KeyBindings>
+                            <KeyBinding Gesture="Enter" Command="{Binding RechercherCommand}"/>
+                        </TextBox.KeyBindings>
+                    </TextBox>
+                </Grid>
+            </Border>
+
+            <Button Grid.Column="1" Margin="12,0,0,0"
+                    Content="Rechercher"
+                    FontSize="14"
+                    Command="{Binding RechercherCommand}"/>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Margin="4,20,0,0"
+                   FontSize="13" Foreground="{StaticResource TexteDoux}"/>
+
+        <ScrollViewer Grid.Row="3" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Resultats}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="services:EleveRechercheResultat">
+                        <Button Classes="carte"
+                                CommandParameter="{Binding}"
+                                Command="{Binding $parent[ItemsControl].((vm:RechercheEleveViewModel)DataContext).OuvrirFicheCommand}">
+                            <StackPanel Spacing="7">
+                                <TextBlock Text="{Binding NomComplet}"
+                                           FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TexteFort}"/>
+                                <TextBlock Text="{Binding Scolarite}"
+                                           FontSize="14"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+Placez ici le logo officiel de l'école, sous l'un de ces noms :
+
+  logo-ecole.png
+  logo-ecole.jpg
+  logo-ecole.jpeg
+
+Il est repris automatiquement au centre de l'en-tête du reçu PDF.
+Le ratio d'origine est conservé ; la hauteur est ajustée par la mise en page.
+
+Sans ce fichier, le reçu se génère normalement, simplement sans logo.

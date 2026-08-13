@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="Gestion_GSB_LES_SESAMES.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="1100" Height="700"
+        Background="{StaticResource FondPrincipal}"
+        Title="Gestion GSB LES SÉSAMES">
+
+    <Window.Styles>
+        <Style Selector="Button.nav">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style Selector="Button.nav /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+
+        <Style Selector="Button.nav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+        </Style>
+
+        <Style Selector="Button.nav.actif">
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style Selector="Button.nav.actif /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+        </Style>
+
+        <Style Selector="Button.nav.actif:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+        <Style Selector="Button.deconnexion">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.deconnexion /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.deconnexion:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="240,*">
+
+        <!-- Barre latérale -->
+        <Border Grid.Column="0"
+                Background="{StaticResource FondSecondaire}"
+                BorderBrush="{StaticResource Bordure}"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+
+            <!-- Utilisateur connecté, discret en pied de barre -->
+            <Border DockPanel.Dock="Bottom" Margin="16,0,16,16" Padding="14,12"
+                    CornerRadius="8" Background="{StaticResource FondPrincipal}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1">
+                <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding UtilisateurConnecte}" FontSize="12.5"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                               Foreground="{StaticResource TexteFort}"/>
+                    <TextBlock Text="{Binding RoleConnecte}" FontSize="11"
+                               Foreground="{StaticResource TexteDoux}"/>
+                    <Button Classes="deconnexion" Content="Se déconnecter"
+                            Margin="0,6,0,0" HorizontalAlignment="Left"
+                            Command="{Binding DeconnecterCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Margin="16,28,16,0">
+
+                <StackPanel Margin="12,0,0,28" Spacing="2">
+                    <TextBlock Text="GSB Les Sésames" FontSize="16" FontWeight="Bold"
+                               Foreground="{StaticResource BleuSesames}"/>
+                    <TextBlock Text="Gestion scolaire" FontSize="12"
+                               Foreground="{StaticResource TexteDoux}"/>
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding Destinations}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ElementNavigation">
+                            <Button Classes="nav"
+                                    Classes.actif="{Binding EstActif}"
+                                    Content="{Binding Nom}"
+                                    CommandParameter="{Binding Nom}"
+                                    Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).NaviguerCommand}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Zone de contenu -->
+        <ContentControl Grid.Column="1"
+                        Background="{StaticResource FondPrincipal}"
+                        Content="{Binding VueCourante}"/>
+    </Grid>
+</Window>

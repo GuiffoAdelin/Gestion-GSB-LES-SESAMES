@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.ParametresView"
+             x:DataType="vm:ParametresViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.section">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+        <Style Selector="Button.section /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.section:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+        <Style Selector="Button.section.actif">
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.section.actif /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="48,36,48,0">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Paramètres" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+            <TextBlock FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="Console d'administration."/>
+                <Run Text="{Binding UtilisateurConnecte}" FontWeight="SemiBold"/>
+                <Run Text="("/><Run Text="{Binding RoleConnecte}"/><Run Text=")"/>
+            </TextBlock>
+
+            <TextBlock Text="{Binding Message}" Margin="0,10,0,0"
+                       FontSize="13.5" TextWrapping="Wrap" MaxWidth="640"
+                       HorizontalAlignment="Left"
+                       Foreground="{StaticResource TexteDoux}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="240,*" Margin="0,24,0,0"
+              IsVisible="{Binding ADesSections}">
+
+            <ItemsControl Grid.Column="0" ItemsSource="{Binding Sections}" VerticalAlignment="Top">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SectionParametre">
+                        <Button Classes="section" Classes.actif="{Binding EstActive}"
+                                CommandParameter="{Binding Nom}"
+                                Command="{Binding $parent[ItemsControl].((vm:ParametresViewModel)DataContext).OuvrirCommand}">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Nom}" FontSize="13.5"/>
+                                <TextBlock Text="{Binding Description}" FontSize="11"
+                                           TextWrapping="Wrap"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Grid.Column="1" Margin="24,0,0,0"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1,0,0,0">
+                <Panel>
+                    <TextBlock Text="Chargement en cours..." Margin="24,4,0,0"
+                               FontSize="13" Foreground="{StaticResource TexteDoux}"
+                               IsVisible="{Binding EstEnCours}"/>
+                    <ContentControl Margin="24,0,0,0" Content="{Binding SectionCourante}"
+                                    IsVisible="{Binding !EstEnCours}"/>
+                </Panel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

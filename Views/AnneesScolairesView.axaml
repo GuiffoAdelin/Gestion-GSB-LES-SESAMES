@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.AnneesScolairesView"
+             x:DataType="vm:AnneesScolairesViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+
+            <TextBlock Text="ANNÉES SCOLAIRES" FontSize="12" FontWeight="SemiBold"
+                       LetterSpacing="0.8" Foreground="{StaticResource TexteDoux}"/>
+
+            <Border Margin="0,14,0,0" Padding="18" CornerRadius="10"
+                    Background="{StaticResource FondSecondaire}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding AUneConfirmation}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding DemandeConfirmation}" FontSize="13.5" TextWrapping="Wrap"
+                               Foreground="{StaticResource TexteFort}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Confirmer" FontSize="13" Padding="18,10"
+                                Command="{Binding ConfirmerCommand}"/>
+                        <Button Content="Annuler" FontSize="13" Padding="18,10"
+                                Background="Transparent" Foreground="{StaticResource TexteDoux}"
+                                Command="{Binding AnnulerConfirmationCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Message}" Margin="0,14,0,0" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <ItemsControl ItemsSource="{Binding Annees}" Margin="0,16,0,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LigneAnneeScolaire">
+                        <Border Padding="18,14" CornerRadius="10" Margin="0,0,0,10"
+                                Background="{StaticResource FondPrincipal}"
+                                BorderBrush="{StaticResource Bordure}" BorderThickness="1">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <StackPanel Grid.Column="0" Spacing="3">
+                                    <TextBlock Text="{Binding Libelle}" FontSize="15" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TexteFort}"/>
+                                    <TextBlock Text="{Binding Volumes}" FontSize="12"
+                                               Foreground="{StaticResource TexteDoux}"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0"
+                                        CornerRadius="6" Padding="10,5"
+                                        Background="{StaticResource BleuLeger}"
+                                        IsVisible="{Binding EstActive}">
+                                    <TextBlock Text="Année active" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{StaticResource BleuSesames}"/>
+                                </Border>
+                                <Button Grid.Column="2" Content="Activer" FontSize="12.5" Padding="14,8"
+                                        VerticalAlignment="Center"
+                                        IsVisible="{Binding !EstActive}"
+                                        CommandParameter="{Binding}"
+                                        Command="{Binding $parent[ItemsControl].((vm:AnneesScolairesViewModel)DataContext).DemanderActivationCommand}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="NOUVELLE ANNÉE" FontSize="12" FontWeight="SemiBold" Margin="0,16,0,10"
+                       LetterSpacing="0.8" Foreground="{StaticResource TexteDoux}"/>
+            <Grid ColumnDefinitions="*,Auto" MaxWidth="440" HorizontalAlignment="Left">
+                <TextBox Grid.Column="0" Text="{Binding NouveauLibelle}" FontSize="14"
+                         Watermark="2027-2028"/>
+                <Button Grid.Column="1" Content="Créer" FontSize="13" Margin="12,0,0,0"
+                        Command="{Binding DemanderCreationCommand}"/>
+            </Grid>
+            <TextBlock Text="L'année est créée inactive. Elle ne devient active qu'après confirmation explicite."
+                       FontSize="11.5" Margin="2,8,0,20" TextWrapping="Wrap"
+                       Foreground="{StaticResource TexteDoux}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

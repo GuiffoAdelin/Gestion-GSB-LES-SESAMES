@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             xmlns:models="using:Gestion_GSB_LES_SESAMES.Models"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.RecherchesRecusView"
+             x:DataType="vm:RecherchesRecusViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="48,36,48,0">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Reçus" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+            <TextBlock Text="{Binding Soustitre}" FontSize="14"
+                       Foreground="{StaticResource TexteDoux}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="0,26,0,0"
+                MaxWidth="520" HorizontalAlignment="Left"
+                Background="{StaticResource FondSecondaire}"
+                BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                CornerRadius="10">
+            <Grid ColumnDefinitions="Auto,*">
+                <Path Grid.Column="0" Margin="18,0,10,0" VerticalAlignment="Center"
+                      Stroke="{StaticResource TexteDoux}" StrokeThickness="1.6"
+                      Data="M 7,0 A 7,7 0 1 1 6.99,0 Z M 12.2,12.2 L 17,17"/>
+                <TextBox Grid.Column="1" Text="{Binding Recherche}" FontSize="15"
+                         Background="Transparent" BorderThickness="0" Padding="0,14"
+                         Watermark="Numéro de reçu, nom ou matricule"/>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Margin="2,20,0,0"
+                   FontSize="13.5" TextWrapping="Wrap"
+                   Foreground="{StaticResource TexteDoux}"
+                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        <ScrollViewer Grid.Row="3" Margin="0,16,0,0" VerticalScrollBarVisibility="Auto"
+                      IsVisible="{Binding ADesResultats}">
+            <ItemsControl ItemsSource="{Binding Resultats}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:PaiementResume">
+                        <Border Background="{StaticResource FondPrincipal}"
+                                BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                                CornerRadius="12" Padding="20,16" Margin="0,0,0,10"
+                                MaxWidth="980" HorizontalAlignment="Left">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="7">
+                                    <TextBlock Text="{Binding NumeroRecu}"
+                                               FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{StaticResource BleuSesames}"/>
+
+                                    <TextBlock FontSize="14" Foreground="{StaticResource TexteFort}">
+                                        <Run Text="{Binding NomEleve}"/>
+                                        <Run Text="  ·  " Foreground="{StaticResource TexteDoux}"/>
+                                        <Run Text="{Binding Matricule}" Foreground="{StaticResource TexteDoux}"/>
+                                    </TextBlock>
+
+                                    <TextBlock FontSize="13" Foreground="{StaticResource TexteDoux}">
+                                        <Run Text="{Binding Date}"/>
+                                        <Run Text="  ·  "/>
+                                        <Run Text="{Binding Designation}"/>
+                                        <Run Text="  ·  "/>
+                                        <Run Text="{Binding Mode}"/>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Spacing="10" Margin="24,0,0,0"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding MontantFormate}"
+                                               FontSize="17" FontWeight="Bold"
+                                               TextAlignment="Right"
+                                               Foreground="{StaticResource TexteFort}"/>
+                                    <Button Content="Ouvrir le reçu" FontSize="13"
+                                            Padding="18,11"
+                                            HorizontalAlignment="Right"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:RecherchesRecusViewModel)DataContext).OuvrirRecuCommand}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

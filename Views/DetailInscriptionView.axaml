@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.DetailInscriptionView"
+             x:DataType="vm:DetailInscriptionViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Button.retour">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.retour /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.retour:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+
+        <Style Selector="Border.carte">
+            <Setter Property="Background" Value="{StaticResource FondPrincipal}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style Selector="TextBlock.titreCarte">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="LetterSpacing" Value="0.8"/>
+            <Setter Property="Margin" Value="0,0,0,18"/>
+        </Style>
+
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+        </Style>
+
+        <Style Selector="TextBlock.valeur">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="48,28,48,40">
+
+            <Button Classes="retour" Content="&#x2190;  Retour à la fiche"
+                    HorizontalAlignment="Left" Margin="-10,0,0,20"
+                    Command="{Binding RetourCommand}"/>
+
+            <TextBlock Text="Inscription" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+
+            <TextBlock Margin="0,8,0,0" FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="{Binding NomComplet}"/>
+                <Run Text="  ·  "/>
+                <Run Text="{Binding Matricule}"/>
+            </TextBlock>
+
+            <TextBlock Text="{Binding Message}" Margin="0,20,0,0"
+                       FontSize="14" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- Scolarité -->
+            <Border Classes="carte" Margin="0,26,0,0" IsVisible="{Binding AUneInscription}">
+                <StackPanel>
+                    <TextBlock Classes="titreCarte" Text="SCOLARITÉ"/>
+                    <Grid ColumnDefinitions="*,*,*">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Classes="libelle" Text="Niveau"/>
+                            <TextBlock Classes="valeur" Text="{Binding Niveau}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Classes="libelle" Text="Classe"/>
+                            <TextBlock Classes="valeur" Text="{Binding Classe}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Classes="libelle" Text="Statut"/>
+                            <TextBlock Classes="valeur" Text="{Binding Statut}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Année scolaire -->
+            <Border Classes="carte" Margin="0,16,0,0" IsVisible="{Binding AUneInscription}">
+                <StackPanel>
+                    <TextBlock Classes="titreCarte" Text="ANNÉE SCOLAIRE"/>
+                    <Grid ColumnDefinitions="*,*,*">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Classes="libelle" Text="Libellé"/>
+                            <TextBlock Classes="valeur" Text="{Binding AnneeScolaire}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Classes="libelle" Text="État"/>
+                            <Border CornerRadius="6" Padding="10,4" HorizontalAlignment="Left"
+                                    Background="{StaticResource BleuLeger}"
+                                    IsVisible="{Binding AnneeActive}">
+                                <TextBlock Text="Année active" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource BleuSesames}"/>
+                            </Border>
+                            <TextBlock Classes="valeur" Text="Année clôturée"
+                                       IsVisible="{Binding !AnneeActive}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Ces informations sont en lecture seule. La modification d'une inscription sera ajoutée ultérieurement."
+                       Margin="2,20,0,0" FontSize="12.5" TextWrapping="Wrap"
+                       Foreground="{StaticResource TexteDoux}"
+                       IsVisible="{Binding AUneInscription}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

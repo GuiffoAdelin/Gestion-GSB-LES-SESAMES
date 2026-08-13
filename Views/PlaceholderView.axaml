@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.PlaceholderView"
+             x:DataType="vm:PlaceholderViewModel">
+
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10">
+        <TextBlock Text="{Binding Titre}" FontSize="22" FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   Foreground="{StaticResource TexteFort}"/>
+        <TextBlock Text="{Binding SousTitre}" FontSize="15"
+                   HorizontalAlignment="Center"
+                   Foreground="{StaticResource TexteDoux}"/>
+    </StackPanel>
+</UserControl>

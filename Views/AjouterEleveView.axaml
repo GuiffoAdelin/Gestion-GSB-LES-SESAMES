@@ -1,0 +1,207 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.AjouterEleveView"
+             x:DataType="vm:AjouterEleveViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style Selector="Button.secondaire">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="24,15"/>
+        </Style>
+        <Style Selector="Button.secondaire /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.secondaire:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,11"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="DatePicker">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+
+        <Style Selector="Border.carte">
+            <Setter Property="Background" Value="{StaticResource FondPrincipal}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style Selector="TextBlock.titreCarte">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="LetterSpacing" Value="0.8"/>
+            <Setter Property="Margin" Value="0,0,0,18"/>
+        </Style>
+
+        <Style Selector="TextBlock.valeur">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="48,36,48,40" MaxWidth="760" HorizontalAlignment="Left">
+
+            <TextBlock Text="Ajouter un élève" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+
+            <TextBlock Margin="0,8,0,0" FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="Inscription pour l'année"/>
+                <Run Text="{Binding AnneeScolaire}"/>
+            </TextBlock>
+
+            <!-- Saisie -->
+            <StackPanel IsVisible="{Binding EtapeSaisie}">
+
+                <Grid ColumnDefinitions="*,20,*" Margin="0,30,0,0">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Classes="libelle" Text="NOM"/>
+                        <TextBox Text="{Binding Nom}" FontSize="14" Watermark="ESSOMBA"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="libelle" Text="PRÉNOM"/>
+                        <TextBox Text="{Binding Prenom}" FontSize="14" Watermark="Adelin"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Margin="0,20,0,0">
+                    <TextBlock Classes="libelle" Text="DATE DE NAISSANCE"/>
+                    <DatePicker SelectedDate="{Binding DateNaissance}" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,20,*" Margin="0,20,0,0">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Classes="libelle" Text="NIVEAU"/>
+                        <ComboBox ItemsSource="{Binding Niveaux}"
+                                  SelectedItem="{Binding NiveauSelectionne}"
+                                  PlaceholderText="Sélectionnez un niveau"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="libelle" Text="CLASSE"/>
+                        <TextBox Text="{Binding Classe}" FontSize="14" Watermark="CM2, Petite section…"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,20,*" Margin="0,20,0,0">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Classes="libelle" Text="NOM DU PARENT"/>
+                        <TextBox Text="{Binding NomParent}" FontSize="14" Watermark="Nom du parent ou tuteur"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="libelle" Text="TÉLÉPHONE DU PARENT"/>
+                        <TextBox Text="{Binding TelephoneParent}" FontSize="14" Watermark="+237…"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,30,0,0">
+                    <Button Content="Enregistrer"
+                            FontSize="14"
+                            Command="{Binding PreparerCommand}"
+                            IsEnabled="{Binding SaisiePossible}"/>
+                    <Button Classes="secondaire" Content="Annuler"
+                            FontSize="14"
+                            Command="{Binding AnnulerCommand}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Confirmation -->
+            <StackPanel IsVisible="{Binding EtapeConfirmation}">
+
+                <Border Classes="carte" Margin="0,26,0,0">
+                    <StackPanel>
+                        <TextBlock Classes="titreCarte" Text="MATRICULE ATTRIBUÉ"/>
+                        <TextBlock Text="{Binding MatriculePropose}" FontSize="30" FontWeight="Bold"
+                                   Foreground="{StaticResource BleuSesames}"/>
+                        <TextBlock Text="Vérifiez les informations ci-dessous avant de valider définitivement."
+                                   FontSize="13" Margin="0,10,0,0"
+                                   Foreground="{StaticResource TexteDoux}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="carte" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Classes="titreCarte" Text="ÉLÈVE"/>
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Nom et prénom" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur">
+                                    <Run Text="{Binding Nom}"/>
+                                    <Run Text="{Binding Prenom}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Niveau" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur" Text="{Binding NiveauSelectionne}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="2" Spacing="6">
+                                <TextBlock Text="Classe" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur" Text="{Binding Classe}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6" Margin="0,18,0,0">
+                                <TextBlock Text="Parent" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur" Text="{Binding NomParent}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6" Margin="0,18,0,0">
+                                <TextBlock Text="Téléphone" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur" Text="{Binding TelephoneParent}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="6" Margin="0,18,0,0">
+                                <TextBlock Text="Année scolaire" FontSize="13.5"
+                                           Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Classes="valeur" Text="{Binding AnneeScolaire}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,28,0,0">
+                    <Button Content="Confirmer et enregistrer"
+                            FontSize="14"
+                            Command="{Binding ConfirmerCommand}"
+                            IsEnabled="{Binding PeutConfirmer}"/>
+                    <Button Classes="secondaire" Content="Modifier"
+                            FontSize="14"
+                            Command="{Binding ModifierCommand}"
+                            IsEnabled="{Binding PeutConfirmer}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Margin="2,22,0,0"
+                       FontSize="13.5" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

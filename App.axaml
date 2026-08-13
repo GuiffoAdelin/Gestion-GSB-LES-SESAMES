@@ -1,0 +1,71 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Gestion_GSB_LES_SESAMES.App"
+             xmlns:local="using:Gestion_GSB_LES_SESAMES"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <SolidColorBrush x:Key="FondPrincipal" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="FondSecondaire" Color="#FAFAF8"/>
+        <SolidColorBrush x:Key="BleuSesames" Color="#1B3A6B"/>
+        <SolidColorBrush x:Key="BleuLeger" Color="#EEF3F9"/>
+        <SolidColorBrush x:Key="OrangeSesames" Color="#F2891E"/>
+        <SolidColorBrush x:Key="OrangeLeger" Color="#FFF4E8"/>
+        <SolidColorBrush x:Key="Jaune" Color="#FFC93C"/>
+        <SolidColorBrush x:Key="TexteFort" Color="#202124"/>
+        <SolidColorBrush x:Key="TexteDoux" Color="#6B7280"/>
+        <SolidColorBrush x:Key="Bordure" Color="#E8E8E8"/>
+        <SolidColorBrush x:Key="OrangeSurvol" Color="#D9770F"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{StaticResource OrangeSesames}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="24,15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource OrangeSurvol}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OrangeSurvol}"/>
+        </Style>
+
+        <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuSesames}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10,12"/>
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteFort}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style Selector="TextBox /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource TexteDoux}"/>
+        </Style>
+
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{StaticResource OrangeSesames}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Application.Styles>
+</Application>

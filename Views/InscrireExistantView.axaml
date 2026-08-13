@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.InscrireExistantView"
+             x:DataType="vm:InscrireExistantViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style Selector="Button.secondaire">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="24,15"/>
+        </Style>
+        <Style Selector="Button.secondaire /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.secondaire:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,11"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="48,36,48,40" MaxWidth="760" HorizontalAlignment="Left">
+
+            <TextBlock Text="Inscrire un élève" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+
+            <TextBlock Margin="0,8,0,0" FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="{Binding NomComplet}"/>
+                <Run Text="  ·  "/>
+                <Run Text="{Binding Matricule}"/>
+            </TextBlock>
+
+            <TextBlock Margin="0,3,0,0" FontSize="13" Foreground="{StaticResource TexteDoux}">
+                <Run Text="Année scolaire"/>
+                <Run Text="{Binding AnneeScolaire}"/>
+            </TextBlock>
+
+            <Grid ColumnDefinitions="*,20,*" Margin="0,30,0,0">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Classes="libelle" Text="NIVEAU"/>
+                    <ComboBox ItemsSource="{Binding Niveaux}"
+                              SelectedItem="{Binding NiveauSelectionne}"
+                              PlaceholderText="Sélectionnez un niveau"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Classes="libelle" Text="CLASSE"/>
+                    <TextBox Text="{Binding Classe}" FontSize="14"
+                             Watermark="CM2, Petite section…"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Margin="0,20,0,0" MaxWidth="360" HorizontalAlignment="Left">
+                <TextBlock Classes="libelle" Text="STATUT"/>
+                <ComboBox ItemsSource="{Binding Statuts}"
+                          SelectedItem="{Binding Statut}"
+                          MinWidth="360"/>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Margin="2,22,0,0"
+                       FontSize="13.5" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,28,0,0">
+                <Button Content="Confirmer l'inscription"
+                        FontSize="14"
+                        Command="{Binding ConfirmerCommand}"
+                        IsEnabled="{Binding PeutConfirmer}"/>
+                <Button Classes="secondaire" Content="Annuler"
+                        FontSize="14"
+                        Command="{Binding AnnulerCommand}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

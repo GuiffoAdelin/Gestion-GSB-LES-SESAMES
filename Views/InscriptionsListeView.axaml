@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             xmlns:models="using:Gestion_GSB_LES_SESAMES.Models"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.InscriptionsListeView"
+             x:DataType="vm:InscriptionsListeViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinWidth" Value="220"/>
+        </Style>
+
+        <Style Selector="Button.ligne">
+            <Setter Property="Background" Value="{StaticResource FondPrincipal}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Padding" Value="10,18"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.ligne /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+        <Style Selector="Button.ligne:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+        </Style>
+        <Style Selector="Button.ligne:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+        </Style>
+
+        <Style Selector="TextBlock.entete">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="LetterSpacing" Value="0.5"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="48,36,48,0"
+          Background="{StaticResource FondPrincipal}">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Inscriptions" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+            <TextBlock FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="Année scolaire"/>
+                <Run Text="{Binding AnneeScolaire}"/>
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Filtre + compteur -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,26,0,0" VerticalAlignment="Center">
+            <ComboBox Grid.Column="0"
+                      ItemsSource="{Binding OptionsNiveau}"
+                      SelectedItem="{Binding NiveauFiltre}"/>
+
+            <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Background="{StaticResource BleuLeger}" CornerRadius="8" Padding="14,8">
+                <TextBlock FontSize="13" FontWeight="SemiBold"
+                           Foreground="{StaticResource BleuSesames}">
+                    <Run Text="{Binding NombreAffiche}"/>
+                    <Run Text="inscription(s)"/>
+                </TextBlock>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Margin="2,20,0,0"
+                   FontSize="13.5" TextWrapping="Wrap"
+                   Foreground="{StaticResource TexteDoux}"
+                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        <ScrollViewer Grid.Row="3" Margin="0,18,0,0" VerticalScrollBarVisibility="Auto"
+                      IsVisible="{Binding ADesResultats}">
+            <StackPanel>
+                <Grid Margin="10,0,10,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="200"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Classes="entete" Text="ÉLÈVE"/>
+                    <TextBlock Grid.Column="1" Classes="entete" Text="NIVEAU"/>
+                    <TextBlock Grid.Column="2" Classes="entete" Text="CLASSE"/>
+                    <TextBlock Grid.Column="3" Classes="entete" Text="STATUT"/>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding Resultats}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:InscriptionResume">
+                            <Button Classes="ligne"
+                                    CommandParameter="{Binding}"
+                                    Command="{Binding $parent[ItemsControl].((vm:InscriptionsListeViewModel)DataContext).OuvrirFicheCommand}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" MinWidth="200"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center"
+                                                Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding NomComplet}"
+                                                   FontSize="15" FontWeight="SemiBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{StaticResource TexteFort}"/>
+                                        <TextBlock Text="{Binding Matricule}" FontSize="12.5"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Column="1" Text="{Binding Niveau}"
+                                               FontSize="13.5" VerticalAlignment="Center"
+                                               Foreground="{StaticResource TexteFort}"/>
+
+                                    <TextBlock Grid.Column="2" Text="{Binding Classe}"
+                                               FontSize="13.5" VerticalAlignment="Center"
+                                               Foreground="{StaticResource TexteFort}"/>
+
+                                    <Border Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            Background="{StaticResource FondSecondaire}"
+                                            BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                                            CornerRadius="6" Padding="10,4">
+                                        <TextBlock Text="{Binding Statut}" FontSize="12"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                    </Border>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

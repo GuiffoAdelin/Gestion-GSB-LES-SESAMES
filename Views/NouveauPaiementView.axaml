@@ -1,0 +1,138 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             xmlns:models="using:Gestion_GSB_LES_SESAMES.Models"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.NouveauPaiementView"
+             x:DataType="vm:NouveauPaiementViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <Style Selector="Button.secondaire">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="24,15"/>
+        </Style>
+        <Style Selector="Button.secondaire /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.secondaire:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource FondSecondaire}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource TexteFort}"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,11"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="48,36,48,40" MaxWidth="720" HorizontalAlignment="Left">
+
+            <TextBlock Text="Nouveau paiement" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+
+            <TextBlock Margin="0,8,0,0" FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="{Binding NomComplet}"/>
+                <Run Text="  ·  "/>
+                <Run Text="{Binding Matricule}"/>
+            </TextBlock>
+
+            <TextBlock Margin="0,3,0,0" FontSize="13" Foreground="{StaticResource TexteDoux}">
+                <Run Text="{Binding Niveau}"/>
+                <Run Text="  ·  "/>
+                <Run Text="{Binding Classe}"/>
+                <Run Text="  ·  "/>
+                <Run Text="{Binding AnneeScolaire}"/>
+            </TextBlock>
+
+            <!-- Tranche -->
+            <StackPanel Margin="0,32,0,0">
+                <TextBlock Classes="libelle" Text="TRANCHE"/>
+                <ComboBox ItemsSource="{Binding Tranches}"
+                          SelectedItem="{Binding BaremeSelectionne}"
+                          PlaceholderText="Sélectionnez une tranche">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:Bareme">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{Binding Regime}"/>
+                                <TextBlock Text="·" Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Text="{Binding NumeroTranche, StringFormat='Tranche {0}'}"/>
+                                <TextBlock Text="·" Foreground="{StaticResource TexteDoux}"/>
+                                <TextBlock Text="{Binding MontantAttendu, StringFormat='{}{0:N0} FCFA'}"
+                                           FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Montant -->
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Classes="libelle" Text="MONTANT VERSÉ"/>
+                <NumericUpDown Value="{Binding Montant}"
+                               Minimum="0" Increment="1000"
+                               FormatString="N0"
+                               FontSize="15"
+                               HorizontalAlignment="Stretch"/>
+            </StackPanel>
+
+            <!-- Mode de paiement -->
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Classes="libelle" Text="MODE DE PAIEMENT"/>
+                <ComboBox ItemsSource="{Binding ModesPaiement}"
+                          SelectedItem="{Binding ModePaiement}"/>
+            </StackPanel>
+
+            <!-- Partie versante -->
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Classes="libelle" Text="PARTIE VERSANTE"/>
+                <TextBox Text="{Binding PartieVersante}" FontSize="14"
+                         Watermark="Parent, tuteur, entreprise…"/>
+            </StackPanel>
+
+            <!-- Opérateur : lu depuis Paramètres, jamais saisi ici -->
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Classes="libelle" Text="ENREGISTRÉ PAR"/>
+                <Border Background="{StaticResource FondSecondaire}"
+                        BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                        CornerRadius="8" Padding="12,11">
+                    <TextBlock FontSize="14" Foreground="{StaticResource TexteFort}">
+                        <Run Text="{Binding Operateur}"/>
+                    </TextBlock>
+                </Border>
+                <TextBlock Text="Opérateur défini dans Paramètres."
+                           FontSize="11.5" Margin="2,6,0,0"
+                           Foreground="{StaticResource TexteDoux}"/>
+            </StackPanel>
+
+            <TextBlock Text="{Binding Message}" Margin="2,22,0,0"
+                       FontSize="13.5" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,28,0,0">
+                <Button Content="Enregistrer et imprimer"
+                        FontSize="14"
+                        Command="{Binding EnregistrerCommand}"
+                        IsEnabled="{Binding PeutEnregistrer}"/>
+                <Button Classes="secondaire"
+                        Content="{Binding LibelleAnnuler}"
+                        FontSize="14"
+                        Command="{Binding AnnulerCommand}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

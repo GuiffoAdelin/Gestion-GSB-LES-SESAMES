@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.JournalAuditView"
+             x:DataType="vm:JournalAuditViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+
+            <TextBlock Text="JOURNAL D'AUDIT" FontSize="12" FontWeight="SemiBold"
+                       LetterSpacing="0.8" Foreground="{StaticResource TexteDoux}"/>
+            <TextBlock FontSize="12.5" Margin="0,6,0,16" Foreground="{StaticResource TexteDoux}">
+                <Run Text="{Binding NombreAffiche}" FontWeight="SemiBold"/>
+                <Run Text="opération(s), de la plus récente à la plus ancienne."/>
+            </TextBlock>
+
+            <Grid ColumnDefinitions="*,12,Auto,12,Auto">
+                <TextBox Grid.Column="0" Text="{Binding Recherche}" FontSize="13.5"
+                         Watermark="Rechercher dans l'entité ou le motif"/>
+                <ComboBox Grid.Column="2" ItemsSource="{Binding Actions}" SelectedItem="{Binding ActionFiltre}"
+                          FontSize="13" Padding="12,10" MinWidth="180"/>
+                <ComboBox Grid.Column="4" ItemsSource="{Binding Utilisateurs}" SelectedItem="{Binding UtilisateurFiltre}"
+                          FontSize="13" Padding="12,10" MinWidth="170"/>
+            </Grid>
+
+            <TextBlock Text="{Binding Message}" Margin="2,14,0,0" FontSize="13"
+                       Foreground="{StaticResource TexteDoux}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <Border Margin="0,16,0,20" CornerRadius="10" Padding="18,6,18,12"
+                    Background="{StaticResource FondPrincipal}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding ADesEntrees}">
+                <StackPanel>
+                    <Grid ColumnDefinitions="130,120,*,150" Margin="0,10,0,8">
+                        <TextBlock Grid.Column="0" Text="DATE" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TexteDoux}"/>
+                        <TextBlock Grid.Column="1" Text="UTILISATEUR" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TexteDoux}"/>
+                        <TextBlock Grid.Column="2" Text="ACTION ET ENTITÉ" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TexteDoux}"/>
+                        <TextBlock Grid.Column="3" Text="DÉTAIL" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TexteDoux}"/>
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource Bordure}"/>
+                    <ItemsControl ItemsSource="{Binding Entrees}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LigneAudit">
+                                <Border BorderBrush="{StaticResource Bordure}" BorderThickness="0,0,0,1"
+                                        Padding="0,12">
+                                    <Grid ColumnDefinitions="130,120,*,150">
+                                        <TextBlock Grid.Column="0" Text="{Binding Date}" FontSize="12.5"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Utilisateur}" FontSize="12.5"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{StaticResource TexteFort}"/>
+                                        <StackPanel Grid.Column="2" Spacing="2" Margin="0,0,10,0">
+                                            <TextBlock Text="{Binding Action}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TexteFort}"/>
+                                            <TextBlock Text="{Binding Entite}" FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Foreground="{StaticResource TexteDoux}"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="3" Text="{Binding Motif}" FontSize="12"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

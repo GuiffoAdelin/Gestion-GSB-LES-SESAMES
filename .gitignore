@@ -1,0 +1,20 @@
+# Sorties de compilation
+bin/
+obj/
+publish-windows/
+publish/
+*.user
+*.suo
+
+# Environnements de développement
+.vs/
+.vscode/
+.idea/
+
+# SECRET : contient le mot de passe réel de la base PostgreSQL.
+# Ne doit jamais être versionné. Le gabarit appsettings.json est suivi à sa place.
+appsettings.Local.json
+
+# Fichiers système
+.DS_Store
+Thumbs.db

@@ -1,0 +1,151 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             xmlns:models="using:Gestion_GSB_LES_SESAMES.Models"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.PaiementsListeView"
+             x:DataType="vm:PaiementsListeViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.entete">
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="LetterSpacing" Value="0.6"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.cellule">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteFort}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style Selector="Button.reimprimer">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.reimprimer /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.reimprimer:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="48,36,48,0">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Paiements" FontSize="28" FontWeight="SemiBold"
+                       Foreground="{StaticResource TexteFort}"/>
+            <TextBlock FontSize="14" Foreground="{StaticResource TexteDoux}">
+                <Run Text="Encaissements de l'année scolaire"/>
+                <Run Text="{Binding AnneeScolaire}" FontWeight="SemiBold"/>
+            </TextBlock>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0,26,0,0">
+            <Border Grid.Column="0" MaxWidth="420" HorizontalAlignment="Left"
+                    Background="{StaticResource FondSecondaire}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    CornerRadius="10">
+                <TextBox Text="{Binding Recherche}" FontSize="14"
+                         Background="Transparent" BorderThickness="0" Padding="14,12"
+                         Watermark="Filtrer par nom d'élève ou numéro de reçu"/>
+            </Border>
+
+            <Border Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0"
+                    CornerRadius="8" Padding="14,8"
+                    Background="{StaticResource FondSecondaire}">
+                <TextBlock FontSize="13" Foreground="{StaticResource TexteDoux}">
+                    <Run Text="{Binding NombreAffiche}" FontWeight="SemiBold"/>
+                    <Run Text="paiement(s) affiché(s)"/>
+                </TextBlock>
+            </Border>
+
+            <Border Grid.Column="2" VerticalAlignment="Center" Margin="12,0,0,0"
+                    CornerRadius="8" Padding="14,8"
+                    Background="{StaticResource BleuLeger}">
+                <TextBlock FontSize="13" Foreground="{StaticResource BleuSesames}">
+                    <Run Text="Total encaissé :"/>
+                    <Run Text="{Binding TotalEncaisse}" FontWeight="Bold"/>
+                </TextBlock>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Text="{Binding Message}" Margin="2,20,0,0"
+                   FontSize="13.5" TextWrapping="Wrap"
+                   Foreground="{StaticResource TexteDoux}"
+                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+        <ScrollViewer Grid.Row="3" Margin="0,16,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto"
+                      IsVisible="{Binding ADesResultats}">
+            <Border Background="{StaticResource FondPrincipal}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    CornerRadius="12" Padding="20,8,20,16" MinWidth="900">
+                <StackPanel>
+
+                    <!-- En-tête : mêmes colonnes que les lignes, donc alignement garanti -->
+                    <Grid ColumnDefinitions="140,*,110,80,110,110,100,110"
+                          Margin="0,10,0,0" MinWidth="860">
+                        <TextBlock Grid.Column="0" Classes="entete" Text="REÇU"/>
+                        <TextBlock Grid.Column="1" Classes="entete" Text="ÉLÈVE"/>
+                        <TextBlock Grid.Column="2" Classes="entete" Text="MATRICULE"/>
+                        <TextBlock Grid.Column="3" Classes="entete" Text="TRANCHE"/>
+                        <TextBlock Grid.Column="4" Classes="entete" Text="DATE"/>
+                        <TextBlock Grid.Column="5" Classes="entete" Text="MONTANT" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="6" Classes="entete" Text="MODE"/>
+                        <TextBlock Grid.Column="7" Classes="entete" Text="ACTION" TextAlignment="Right"/>
+                    </Grid>
+
+                    <Border Height="1" Background="{StaticResource Bordure}" Margin="0,10,0,0"/>
+
+                    <ItemsControl ItemsSource="{Binding Paiements}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:PaiementResume">
+                                <Border BorderBrush="{StaticResource Bordure}"
+                                        BorderThickness="0,0,0,1" Padding="0,14">
+                                    <Grid ColumnDefinitions="140,*,110,80,110,110,100,110" MinWidth="860">
+                                        <TextBlock Grid.Column="0" Classes="cellule"
+                                                   Text="{Binding NumeroRecu}" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="1" Classes="cellule"
+                                                   Text="{Binding NomEleve}" Margin="0,0,10,0"
+                                                   ToolTip.Tip="{Binding NomEleve}"/>
+                                        <TextBlock Grid.Column="2" Classes="cellule"
+                                                   Text="{Binding Matricule}"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                        <TextBlock Grid.Column="3" Classes="cellule"
+                                                   Text="{Binding Tranche}"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                        <TextBlock Grid.Column="4" Classes="cellule"
+                                                   Text="{Binding Date}"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                        <TextBlock Grid.Column="5" Classes="cellule"
+                                                   Text="{Binding MontantFormate}"
+                                                   TextAlignment="Right" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Column="6" Classes="cellule"
+                                                   Text="{Binding Mode}" Margin="14,0,0,0"
+                                                   Foreground="{StaticResource TexteDoux}"/>
+                                        <Button Grid.Column="7" Classes="reimprimer"
+                                                Content="Réimprimer"
+                                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                CommandParameter="{Binding}"
+                                                Command="{Binding $parent[ItemsControl].((vm:PaiementsListeViewModel)DataContext).ReimprimerCommand}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestion_GSB_LES_SESAMES.ViewModels"
+             x:Class="Gestion_GSB_LES_SESAMES.Views.BaremesView"
+             x:DataType="vm:BaremesViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.libelle">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteDoux}"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style Selector="Button.petit">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+        <Style Selector="Button.petit /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Bordure}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.petit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource BleuLeger}"/>
+            <Setter Property="TextElement.Foreground" Value="{StaticResource BleuSesames}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="GRILLES TARIFAIRES" FontSize="12" FontWeight="SemiBold"
+                               LetterSpacing="0.8" Foreground="{StaticResource TexteDoux}"/>
+                    <TextBlock FontSize="12.5" Foreground="{StaticResource TexteDoux}">
+                        <Run Text="Tarifs actifs de l'année"/>
+                        <Run Text="{Binding AnneeScolaire}" FontWeight="SemiBold"/>
+                    </TextBlock>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Nouveau tarif" FontSize="13" Padding="16,9"
+                        VerticalAlignment="Top"
+                        IsVisible="{Binding !FormulaireOuvert}"
+                        Command="{Binding OuvrirFormulaireCommand}"/>
+            </Grid>
+
+            <Border Margin="0,14,0,0" Padding="18" CornerRadius="10"
+                    Background="{StaticResource FondSecondaire}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding AUneConfirmation}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding DemandeConfirmation}" FontSize="13.5" TextWrapping="Wrap"
+                               Foreground="{StaticResource TexteFort}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Confirmer" FontSize="13" Padding="18,10"
+                                Command="{Binding ConfirmerCommand}"/>
+                        <Button Content="Annuler" FontSize="13" Padding="18,10"
+                                Background="Transparent" Foreground="{StaticResource TexteDoux}"
+                                Command="{Binding AnnulerConfirmationCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,14,0,0" Padding="18" CornerRadius="10"
+                    Background="{StaticResource FondPrincipal}"
+                    BorderBrush="{StaticResource Bordure}" BorderThickness="1"
+                    IsVisible="{Binding FormulaireOuvert}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,12,*,12,*,12,*">
+                        <StackPanel Grid.Column="0"><TextBlock Classes="libelle" Text="NIVEAU"/>
+                            <ComboBox ItemsSource="{Binding NiveauxDisponibles}" SelectedItem="{Binding Niveau}"
+                                      FontSize="13.5" HorizontalAlignment="Stretch" Padding="10,9"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Classes="libelle" Text="RÉGIME"/>
+                            <ComboBox ItemsSource="{Binding RegimesDisponibles}" SelectedItem="{Binding Regime}"
+                                      FontSize="13.5" HorizontalAlignment="Stretch" Padding="10,9"/></StackPanel>
+                        <StackPanel Grid.Column="4"><TextBlock Classes="libelle" Text="TRANCHE"/>
+                            <NumericUpDown Value="{Binding Tranche}" Minimum="1" Increment="1"
+                                           FormatString="0" FontSize="13.5"/></StackPanel>
+                        <StackPanel Grid.Column="6"><TextBlock Classes="libelle" Text="MONTANT"/>
+                            <NumericUpDown Value="{Binding Montant}" Minimum="0" Increment="5000"
+                                           FormatString="N0" FontSize="13.5"/></StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Créer le tarif" FontSize="13" Padding="18,10"
+                                Command="{Binding DemanderCreationCommand}" IsEnabled="{Binding !EstEnCours}"/>
+                        <Button Content="Annuler" FontSize="13" Padding="18,10"
+                                Background="Transparent" Foreground="{StaticResource TexteDoux}"
+                                Command="{Binding FermerFormulaireCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Message}" Margin="2,14,0,0" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{StaticResource OrangeSesames}"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <StackPanel Margin="0,16,0,0" IsVisible="{Binding ADesTarifs}">
+                <TextBlock Classes="libelle" Text="NOUVEAU MONTANT POUR LA LIGNE CHOISIE"/>
+                <NumericUpDown Value="{Binding NouveauMontant}" Minimum="0" Increment="5000"
+                               FormatString="N0" FontSize="13.5" MaxWidth="240"
+                               HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Tarifs}" Margin="0,16,0,20">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LigneTarif">
+                        <Border Padding="18,14" CornerRadius="10" Margin="0,0,0,10"
+                                Background="{StaticResource FondPrincipal}"
+                                BorderBrush="{StaticResource Bordure}" BorderThickness="1">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <StackPanel Grid.Column="0" Spacing="3">
+                                    <TextBlock Text="{Binding Libelle}" FontSize="14.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource TexteFort}"/>
+                                    <TextBlock Text="{Binding Usage}" FontSize="12"
+                                               Foreground="{StaticResource TexteDoux}"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding MontantFormate}"
+                                           FontSize="15" FontWeight="Bold" Margin="0,0,18,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{StaticResource BleuSesames}"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                                            VerticalAlignment="Center">
+                                    <Button Classes="petit" Content="Modifier"
+                                            IsEnabled="{Binding !EstUtilise}"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:BaremesViewModel)DataContext).DemanderModificationCommand}"/>
+                                    <Button Classes="petit" Content="Nouvelle version"
+                                            CommandParameter="{Binding}"
+                                            Command="{Binding $parent[ItemsControl].((vm:BaremesViewModel)DataContext).DemanderVersionnageCommand}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
